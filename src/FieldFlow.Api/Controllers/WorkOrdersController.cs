@@ -5,6 +5,8 @@ using Microsoft.EntityFrameworkCore;
 using FieldFlow.Api.Data;
 using FieldFlow.Api.Models;
 using FieldFlow.Api.Dtos;
+using FieldFlow.Api.Import;
+using CsvHelper;
 
 [ApiController]
 [Route("api/workorders")]
@@ -114,5 +116,36 @@ public class WorkOrdersController : ControllerBase
         await _context.SaveChangesAsync();
 
         return NoContent();
+    }
+
+    [HttpPost("import")] // POST: api/workorders/import
+    public async Task<ActionResult<ImportSummary>> Import(IFormFile file)
+    {
+        // Extract
+        List<WorkOrderCsvRow> rows;
+        try
+        {
+            using var reader = new StreamReader(file.OpenReadStream());
+            rows = new WorkOrderCsvReader().Read(reader);
+        }
+        catch (CsvHelperException)
+        {
+            return BadRequest("The file is not a valid work-order CSV. Check that it has the expected column headings.");
+        }
+
+        // Transform
+        var equipmentIds = await _context.Equipment
+            .ToDictionaryAsync(e => e.Name, e => e.Id, StringComparer.OrdinalIgnoreCase);
+        var technicianIds = await _context.Technicians
+            .Where(t => t.IsActive)
+            .ToDictionaryAsync(t => t.Name, t => t.Id, StringComparer.OrdinalIgnoreCase);
+
+        var result = new WorkOrderTransformer().Transform(rows, equipmentIds, technicianIds);
+
+        // Load: one SaveChanges is one transaction, so either every valid row is saved or none are
+        _context.WorkOrders.AddRange(result.Valid);
+        await _context.SaveChangesAsync();
+
+        return new ImportSummary(result.Valid.Count, result.Skipped.Count, result.Skipped);
     }
 }
