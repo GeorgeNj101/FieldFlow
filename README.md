@@ -79,6 +79,8 @@ For example:
 }
 ```
 
+![CSV import result in the terminal](docs/import.png)
+
 ### How the pipeline works
 
 The import process follows three distinct stages:
