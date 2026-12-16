@@ -1,4 +1,5 @@
 namespace FieldFlow.Api.Models;
+
 public enum WorkOrderStatus
 {
     New,
@@ -26,6 +27,6 @@ public class WorkOrder
     public required int EquipmentId { get; set; }
     public Equipment? Equipment { get; set; }
     public int? AssignedTechnicianId { get; set; }
-    public Technician? AssignedTechnician { get; set; } = null;
+    public Technician? AssignedTechnician { get; set; }
 
 }
