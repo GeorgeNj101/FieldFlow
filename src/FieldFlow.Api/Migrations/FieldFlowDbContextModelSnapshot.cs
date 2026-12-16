@@ -44,6 +44,28 @@ namespace FieldFlow.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Equipment");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Location = "Building A, Roof",
+                            Model = "RTU-50",
+                            Name = "Rooftop Unit 1"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Location = "Building A, Basement",
+                            Model = "BLR-200",
+                            Name = "Boiler 1"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Location = "Building B, Mechanical Room",
+                            Name = "Chiller 2"
+                        });
                 });
 
             modelBuilder.Entity("FieldFlow.Api.Models.Technician", b =>
@@ -69,6 +91,29 @@ namespace FieldFlow.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Technicians");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            IsActive = true,
+                            Name = "Ana Reyes",
+                            Trade = "HVAC"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            IsActive = true,
+                            Name = "Marcus Cole",
+                            Trade = "Plumbing"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            IsActive = true,
+                            Name = "Priya Shah",
+                            Trade = "Controls"
+                        });
                 });
 
             modelBuilder.Entity("FieldFlow.Api.Models.WorkOrder", b =>

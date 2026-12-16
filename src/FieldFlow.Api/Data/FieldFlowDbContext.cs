@@ -34,5 +34,7 @@ public class FieldFlowDbContext : DbContext
             .WithMany()
             .HasForeignKey(w => w.EquipmentId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        SampleData.Seed(modelBuilder);
     }
 }
