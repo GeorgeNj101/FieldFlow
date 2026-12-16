@@ -65,6 +65,36 @@ namespace FieldFlow.Api.Migrations
                             Id = 3,
                             Location = "Building B, Mechanical Room",
                             Name = "Chiller 2"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Location = "Building C, Roof",
+                            Name = "RTU-1"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Location = "Building C, Basement",
+                            Name = "Boiler-2"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Location = "Building C, Lobby",
+                            Name = "TSTAT-9"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Location = "Building C, Mechanical Room",
+                            Name = "AHU-3"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Location = "Building C, Controls Panel",
+                            Name = "CTRL-7"
                         });
                 });
 
@@ -113,6 +143,20 @@ namespace FieldFlow.Api.Migrations
                             IsActive = true,
                             Name = "Priya Shah",
                             Trade = "Controls"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            IsActive = true,
+                            Name = "Maria Lopez",
+                            Trade = "HVAC"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            IsActive = true,
+                            Name = "James Carter",
+                            Trade = "HVAC"
                         });
                 });
 

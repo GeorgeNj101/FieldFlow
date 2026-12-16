@@ -1,6 +1,7 @@
+namespace FieldFlow.Api.Import;
+
 using System.Globalization;
 using FieldFlow.Api.Models;
-using FieldFlow.Api.Import;
 
 public static class WorkOrderFieldParser
 {

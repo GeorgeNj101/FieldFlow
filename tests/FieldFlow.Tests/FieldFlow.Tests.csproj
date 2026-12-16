@@ -22,4 +22,8 @@
     <ProjectReference Include="..\..\src\FieldFlow.Api\FieldFlow.Api.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="..\..\sample-workorders-csv.csv" Link="sample-workorders-csv.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
