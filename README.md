@@ -11,11 +11,11 @@ FieldFlow manages work orders, equipment, and technicians while providing a stru
 ## Core Functionality
 
 - **Work Order Management:** Create, retrieve, update, and delete work orders through RESTful API endpoints.
-- **Equipment Management:** Associate work orders with equipment and maintain equipment records.
+- **Equipment Tracking:** Link every work order to a piece of equipment.
 - **Technician Assignment:** Assign technicians to work orders while supporting unassigned jobs.
 - **CSV Import:** Process legacy ERP exports with inconsistent formatting, invalid values, and missing references.
 - **Validation Reporting:** Identify multiple errors within a single row and return actionable feedback.
-- **Automated Testing:** Use xUnit to verify application behavior and GitHub Actions to run tests on every push.
+- **Automated Testing:** Use xUnit to verify the CSV import rules and GitHub Actions to run tests on every push.
 
 ## CSV Import Pipeline
 
@@ -228,7 +228,7 @@ Run the test suite from the repository root:
 dotnet test
 ```
 
-The xUnit tests validate application behavior, including CSV parsing, transformation rules, and input validation.
+The xUnit tests cover the CSV import: reading the file, parsing values, and validating rows.
 
 The test suite does not require a running SQL Server instance or Docker.
 
@@ -247,7 +247,7 @@ FieldFlow was developed through an iterative workflow using Claude Code as an AI
 
 I took ownership of the core application development, including the data models, Entity Framework Core configuration, CRUD functionality, and the CSV extraction, parsing, and transformation logic.
 
-AI tools were used to accelerate project scaffolding, generate supporting tests, review implementation decisions, and identify potential edge cases. I evaluated generated suggestions, corrected implementation issues, and used automated tests and manual verification to validate the application.
+Claude Code wrote the project scaffolding, sample data, CI workflow, import endpoint, and most of the tests. It also wrote task briefs for the parts I coded and reviewed my work, and I fixed the issues it found. I used automated tests and manual verification to validate the application.
 
 One example was the CSV transformation pipeline: an initial implementation passed the build but did not correctly handle the sample data. Testing exposed the issue, and I worked through the parsing and validation logic to correct it.
 
