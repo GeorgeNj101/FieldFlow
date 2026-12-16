@@ -70,4 +70,49 @@ public class WorkOrdersController : ControllerBase
 
         return CreatedAtAction(nameof(GetById), new { id = workOrder.Id }, workOrder);
     }
+
+    [HttpPut("{id}")] // PUT: api/workorders/{id}
+    public async Task<IActionResult> Update(int id, UpdateWorkOrderRequest request)
+    {
+        var workOrder = await _context.WorkOrders.FindAsync(id);
+        if (workOrder == null)
+        {
+            return NotFound();
+        }
+
+        if (request.AssignedTechnicianId != null && !await _context.Technicians.AnyAsync(t => t.Id == request.AssignedTechnicianId && t.IsActive))
+        {
+            return BadRequest($"Technician with ID {request.AssignedTechnicianId} does not exist or is not active.");
+        }
+        if (!await _context.Equipment.AnyAsync(e => e.Id == request.EquipmentId))
+        {
+            return BadRequest($"Equipment with ID {request.EquipmentId} does not exist.");
+        }
+
+        workOrder.Title = request.Title;
+        workOrder.Description = request.Description;
+        workOrder.Priority = request.Priority;
+        workOrder.Status = request.Status;
+        workOrder.EquipmentId = request.EquipmentId;
+        workOrder.AssignedTechnicianId = request.AssignedTechnicianId;
+        workOrder.DueDate = request.DueDate;
+
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [HttpDelete("{id}")] // DELETE: api/workorders/{id}
+    public async Task<IActionResult> Delete(int id)
+    {
+        var workOrder = await _context.WorkOrders.FindAsync(id);
+        if (workOrder == null)
+        {
+            return NotFound();
+        }
+        _context.WorkOrders.Remove(workOrder);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
 }
