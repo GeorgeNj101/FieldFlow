@@ -1,0 +1,13 @@
+Title,Description,Status,Priority,Equipment,Technician,DueDate
+Replace compressor,Rooftop unit not cooling,in progress,High,RTU-1,Maria Lopez,2026-12-20
+  Annual inspection ,Preventative maintenance,SCHEDULED,medium,Boiler-2, James Carter ,12/22/2026
+Fix thermostat,Lobby too warm,IP,low,TSTAT-9,Maria Lopez,20-Dec-2026
+,No title provided,New,High,AHU-3,James Carter,2026-12-19
+Leak repair,"Pipe burst, flooding unit B",new ,urgent,PUMP-4,Unknown Tech,2026-12-18
+Calibrate sensors,Controls drift,complete,Medium,CTRL-7,Maria Lopez,2026/12/15
+
+Duct cleaning,Airflow low,Scheduled,Medium,AHU-3,James Carter,2026-13-40
+Replace filter,Monthly filter swap,unknown,Low,RTU-1,Maria Lopez,2026-12-21
+Emergency shutdown,Gas smell reported,In Progress,HIGH,BOILER-2,James Carter,2026-12-16
+Thermostat upgrade,Install smart stat,Complete,med,TSTAT-9,,2026-12-23
+Replace belt,Fan belt worn,scheduled,Medium,AHU-3,Maria Lopez,
